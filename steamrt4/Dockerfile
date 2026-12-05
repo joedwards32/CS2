@@ -50,8 +50,8 @@ RUN set -eux; \
 
 # Initialise SteamCMD
 RUN set -eux; \
+    chmod 0755 "${STEAMCMDDIR}/steamcmd.sh" "${STEAMCMDDIR}/linux32/steamcmd"; \
     cd "${STEAMCMDDIR}"; \
-    chmod 0755 ./steamcmd.sh; \
     su "${USER}" -c "./steamcmd.sh +quit"
 
 # CS2
