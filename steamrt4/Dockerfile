@@ -54,7 +54,7 @@ RUN set -eux; \
     chmod 0755 "${STEAMCMDDIR}/steamcmd.sh" "${STEAMCMDDIR}/linux32/steamcmd"; \
     cd "${STEAMCMDDIR}"; \
     # valve seem to be blocking github actions IPs so accept 0 or 254 (network error)
-    su "${USER}" -c "./steamcmd.sh +quit" || [[ $? -eq 254 ]]
+    su "${USER}" -c "./steamcmd.sh +quit" || [ $? -eq 254 ]
 
 # CS2
 
