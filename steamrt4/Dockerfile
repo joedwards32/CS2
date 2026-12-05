@@ -50,6 +50,7 @@ RUN set -eux; \
 
 # Initialise SteamCMD
 RUN set -eux; \
+    chown -R "${PUID}:${PGID}" "${STEAMCMDDIR}"; \
     chmod 0755 "${STEAMCMDDIR}/steamcmd.sh" "${STEAMCMDDIR}/linux32/steamcmd"; \
     cd "${STEAMCMDDIR}"; \
     su "${USER}" -c "./steamcmd.sh +quit"
