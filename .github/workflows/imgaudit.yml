@@ -1,0 +1,28 @@
+name: imgaudit
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  imgaudit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Audit container images
+        uses: amirparsadd/imgaudit@fd57f30ca769218a2ce72de7dc3dd4e8b14c191c # v1.0.0
+        with:
+          version: v1.0.0
+          format: github

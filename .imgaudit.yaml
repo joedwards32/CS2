@@ -1,0 +1,21 @@
+# imgaudit configuration for the CS2 Docker image.
+#
+# Runs fully offline: this is a deterministic guard against unpinned images
+# and never depends on registry availability, so it is safe on every PR.
+offline: true
+fail-on: error
+
+# The SteamRT stack (and the CS2 server itself) is amd64-only.
+platforms:
+  - linux/amd64
+
+# Compose files under examples/ intentionally reference the project's own
+# moving joedwards32/cs2 image (built by this repo's publish workflow), so
+# they are not audit targets.
+exclude:
+  - examples
+
+# Valve's SteamRT SDK ships only as an untagged/rolling image; there is no
+# dated or digest tag to pin to in the documented usage.
+ignore-images:
+  - registry.gitlab.steamos.cloud/steamrt/steamrt4/sdk*
